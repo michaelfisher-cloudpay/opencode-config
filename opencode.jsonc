@@ -1,23 +1,5 @@
 {
   "$schema": "https://opencode.ai/config.json",
-  "model": "openai/gpt-6.2-sol",
-  "agents": {
-    "title": {
-      "model": "openai/gpt-5.6-luna-fast"
-    }
-  },
-  // The root "model" does not keep a #variant, so the default reasoning level is set on the model itself.
-  "providers": {
-    "openai": {
-      "models": {
-        "gpt-6.2-sol": {
-          "settings": {
-            "reasoningEffort": "high"
-          }
-        }
-      }
-    }
-  },
   "instructions": [
     "rules/package-manager.md",
     "rules/solid.md"
@@ -25,9 +7,6 @@
   "share": "manual",
   "update": "auto",
   "snapshots": true,
-  "plugins": [
-    "./plugins/codex-identity"
-  ],
   "watcher": {
     "ignore": [
       ".git",
@@ -83,7 +62,7 @@
   "experimental": {
     "policies": [
       { "action": "provider.use", "resource": "*", "effect": "deny" },
-      { "action": "provider.use", "resource": "openai", "effect": "allow" },
+      { "action": "provider.use", "resource": "github-copilot", "effect": "allow" },
       { "action": "provider.use", "resource": "zhipuai-coding-plan", "effect": "allow" },
       { "action": "provider.use", "resource": "opencode", "effect": "allow" },
       { "action": "provider.use", "resource": "opencode-go", "effect": "allow" }
