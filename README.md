@@ -50,6 +50,11 @@ My personal OpenCode AI configuration with multi-provider support, MCP servers, 
 |-------|---------|
 | **github** | GitHub workflow best practices using `gh` CLI |
 | **kernel** | Remote browser automation using the Kernel CLI |
+| [**cloudpay-repo-migration**](skills/cloudpay-repo-migration/SKILL.md) | Choose among the six Bitbucket-to-GitHub workflows and verify current upstream behavior and inputs. |
+| [**cloudpay-terraform-cutover**](skills/cloudpay-terraform-cutover/SKILL.md) | Run the 12 Terraform cutover checkpoints, from preflight to Jira closeout. |
+| [**cloudpay-jira-migration-closeout**](skills/cloudpay-jira-migration-closeout/SKILL.md) | Post verified cutover evidence and close the Migrate and Validate tickets. |
+
+For CloudPay migrations, start with `@cloudpay-repo-migration` or the [Terraform operator guide](cloudpay-terraform-cutover-guide.md). The migration repo's current workflow and implementation determine the inputs and behavior for each run.
 
 ---
 

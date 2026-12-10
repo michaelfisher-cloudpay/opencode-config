@@ -9,7 +9,7 @@ Use for step 12 of [cloudpay-terraform-cutover](../cloudpay-terraform-cutover/SK
 
 ## Find the two live issues
 
-Before each migration or closeout, confirm the current default branch of [cloudpay-dev-team/bitbucket-to-github-migration](https://github.com/cloudpay-dev-team/bitbucket-to-github-migration) and reread [jira-ticket-sync/jira-state.json](https://github.com/cloudpay-dev-team/bitbucket-to-github-migration/blob/main/jira-ticket-sync/jira-state.json), the [ticket-sync README](https://github.com/cloudpay-dev-team/bitbucket-to-github-migration/blob/main/jira-ticket-sync/README.md), and the [runbook's closeout section](https://github.com/cloudpay-dev-team/bitbucket-to-github-migration/blob/main/docs/terraform-repo-cutover-runbook.md#close-out). Links follow `main`, the default at verification; use the corresponding paths on the live default if it changes.
+Load `cloudpay-repo-migration` and follow its live-source check. At the verified upstream SHA, reread `jira-ticket-sync/jira-state.json`, `jira-ticket-sync/README.md`, and the closeout section of `docs/terraform-repo-cutover-runbook.md`. Verify that the upstream completion gates are met before posting evidence or resolving tickets.
 
 - Look up `cloudpay-ondemand/<bitbucket-slug>` and extract `migrate.key` and `validate.key`. The hashes describe the last sync, not live ticket status. Do not use the GitHub destination slug for the lookup.
 - Open both issues in live Jira. Confirm distinct keys, expected project/parent and repo identity, `Migrate <repo> to Github` and `Validate Github pipeline for <repo>`, current statuses, prior comments and available actions. If the mapping is missing, stale or ambiguous, corroborate with live search and the owner before writing. Do not run `sync_tickets.py` for closeout: it provisions tickets and can overwrite their text.
@@ -21,7 +21,7 @@ Use links and SHAs/IDs so someone else can verify each result. Summarize actual 
 | Ticket | Evidence to record |
 | --- | --- |
 | **Migrate** | Bitbucket and canonical GitHub URLs and repo ID; Bitbucket baseline plan/commit; import and cutover run URLs; parity outcome and any approved LFS exception; lock dry-run and live run, README redirect, Pipelines off and push restriction; duplicate comparison and archival authorization/outcome if applicable. |
-| **Validate** | Bitbucket OIDC trust PR and merge/apply evidence; GitHub plan-only and Apply-enable PRs and current-head plan runs; plan-only and final default-branch `No changes.` runs and final `Next: done`; environment, required reviewer team and checked deployment restrictions; stale-reference cleanup PR/plan and its Apply disposition. Call out that a skipped Apply did not exercise the reviewer gate. |
+| **Validate** | Bitbucket OIDC trust PR and merge/apply evidence; GitHub plan-only and Apply-enable PRs and current-head plan runs; legacy pipeline cleanup PR or verified no-op if required; plan-only and final default-branch `No changes.` runs and final completion result; environment, required reviewers and deployment restrictions; separate stale-reference PR/plan and its Apply disposition. Call out that a skipped Apply did not exercise the reviewer gate. |
 
 Read existing comments on each issue before posting. Reuse an adequate evidence comment; if there is new evidence, add only the missing information or update your own comment when appropriate. If a write times out, reread comments to confirm whether it landed before retrying. Verify both comments are present before resolving.
 
