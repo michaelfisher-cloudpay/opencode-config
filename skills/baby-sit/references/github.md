@@ -1,6 +1,6 @@
 # GitHub Operations
 
-Use `gh` with the verified repository/host, and load the existing github skill when available. The examples assume trusted shell variables REPO (HOST/OWNER/REPO or OWNER/REPO), NUMBER, HEAD_SHA, SOURCE_BRANCH, and TARGET_BRANCH. API paths use OWNER/REPO separately from HOST; use `gh api --hostname "$HOST"` for an explicit host. Verify installed flags with `--help` when needed.
+Load `github` for host routing and comment rules. Prefer T3 PR and CI tools where available. The standalone `gh` examples assume verified variables REPO (HOST/OWNER/REPO or OWNER/REPO), NUMBER, HEAD_SHA, SOURCE_BRANCH, and TARGET_BRANCH. API paths use OWNER/REPO separately from HOST; use `gh api --hostname "$HOST"` for an explicit host. Verify installed flags with `--help` when needed.
 
 ## Discover and Publish
 

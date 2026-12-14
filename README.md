@@ -236,6 +236,8 @@ This is a personal configuration, but feel free to:
 
 ## 📝 License
 
+The PR review and delivery workflows adapt [TStack at 1b7c50e](https://github.com/t3dotgg/tstack/tree/1b7c50ecfdd85154180fa0282a75a7f635ea451e) ([MIT license](LICENSE.tstack)).
+
 This configuration is personal and not licensed for distribution.
 
 OpenCode and related projects have their own licenses.

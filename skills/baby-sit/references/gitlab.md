@@ -44,6 +44,8 @@ Record the returned job ID and follow the new attempt. Retry an entire pipeline 
 
 ## Reviews and Discussions
 
+For authorized replies, verify the project, MR IID, discussion and current head. Lead with the outcome and cite a commit, line, reproduction or pipeline. Separate facts from judgment. Preserve supplied wording; add attribution only by request or policy using verified identities. Preview Markdown, quotes and attachments for formatting and sensitive details. Verify the posted note ID or URL and content before resolving; check for an existing note before retrying an uncertain post. A draft reply is not permission to publish.
+
 ```bash
 glab api --hostname "$HOST" --paginate "projects/$PROJECT_ID/merge_requests/$MR_IID/notes"
 glab api --hostname "$HOST" --paginate "projects/$PROJECT_ID/merge_requests/$MR_IID/discussions"
