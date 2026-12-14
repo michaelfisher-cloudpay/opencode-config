@@ -1,15 +1,15 @@
 ---
 name: github
-description: GitHub workflow best practices using gh CLI and git. Use when working with GitHub repositories, pull requests, issues, or GitHub interactions.
+description: GitHub workflows with native T3 tools, gh and git. Use for GitHub repositories, pull requests, issues, review replies and comments.
 license: Apache 2.0
 ---
 # GitHub
 
-- Prefer using `gh` CLI commands for all GitHub operations including viewing issues, PRs, repos, and discussions.
+- In T3, prefer native PR and CI tools including logs and retries. Link each PR immediately on takeover, creation or push unless already linked automatically. Follow host linking rules for issues. The `gh` examples below are fallbacks for standalone use or missing capabilities.
 - Use `gh issue view`, `gh pr view`, `gh repo view` to inspect GitHub resources instead of web search.
-- When given a GitHub URL (e.g., https://github.com/user/repo/issues/123), extract the info and use `gh` to fetch the issue/PR data.
+- For a GitHub URL verify the host, owner, repository and issue or PR number before acting.
 - Use `gh api` for advanced GitHub API interactions that are not natively supported by `gh` commands.
-- Always assume GitHub URLs may refer to private repositories and use `gh` for authentication.
+- Treat repositories as potentially private. Use authenticated access without printing credentials.
 - Use `git` for all local git operations (clone, branch, commit, push, etc.).
 
 ## When to Use gh CLI
@@ -29,8 +29,14 @@ Use `gh` for:
 
 ### Pull Request
 
-- You must `git push` a branch before creating a pull request with `gh pr create`.
-- Use `gh pr create` with appropriate flags for title, body, reviewers, etc.
+- Load `file-pr` for creation or description updates. Use `baby-sit` only when delivery or monitoring is requested.
+
+### Comments and review replies
+
+- A draft reply is not authorization to post. Verify the request, thread ID and current diff. Respect approval rules and avoid duplicate replies.
+- Lead with the conclusion, then cite a relevant line, commit, check or reproduction. Distinguish observation from judgment. Skip filler and routine status narration.
+- Add attribution only when requested or required, using verified identities. Preserve explicitly supplied wording. Preview Markdown and inspect quotes, links and attachments for private details or secrets.
+- Verify the posted URL or comment ID and content. On ambiguous failure, check for an existing reply before retrying. Resolve only after the fix and any required reply are verified, the discussion is settled and repository rules permit it.
 
 ### Viewing Issues from URLs
 

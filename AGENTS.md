@@ -20,6 +20,7 @@
 - Check existing patterns before introducing new libraries
 - Verify solutions with tests when possible
 - Use the Task tool for complex parallel work
+- When the user uses `main` or `master` as shorthand for the default branch, verify the target repository's live default branch and use its actual name. Honor explicitly requested branch names.
 - If OpenCode behaves inconsistently after config changes, check `~/.local/share/ai.opencode.desktop/` for stale state before assuming the live config is wrong
 - Keep `snapshots` enabled in `opencode.jsonc` when you want workspace state preserved across restarts
 
