@@ -41,7 +41,6 @@ My personal OpenCode AI configuration with multi-provider support, MCP servers, 
 
 | Server | Type | Purpose |
 |--------|------|---------|
-| **Context7** | Remote | Documentation search for any library/framework |
 | **Chrome DevTools** | Local | Browser automation with Chromium |
 
 ### 🧠 Skills
@@ -154,9 +153,9 @@ Configure models in `opencode.jsonc`.
 {
   "mcp": {
     "servers": {
-      "context7": {
+      "grep": {
         "type": "remote",
-        "url": "https://mcp.context7.com/mcp"
+        "url": "https://mcp.grep.app"
       }
     }
   }
@@ -218,7 +217,6 @@ opencode mcp restart
 
 - [OpenCode V2 Docs](https://opencode.ai/v2/docs/)
 - [V1 to V2 Migration](https://opencode.ai/v2/docs/migrate-v1)
-- [Context7 MCP](https://mcp.context7.com/)
 - [Gitleaks](https://github.com/gitleaks/gitleaks)
 - [Codex Auth](https://github.com/numman-ali/opencode-openai-codex-auth)
 
