@@ -24,6 +24,10 @@
 - If OpenCode behaves inconsistently after config changes, check `~/.local/share/ai.opencode.desktop/` for stale state before assuming the live config is wrong
 - Keep `snapshots` enabled in `opencode.jsonc` when you want workspace state preserved across restarts
 
+## Bitbucket Cloud
+- Use the Bitbucket Cloud REST API at `https://api.bitbucket.org/2.0/` with `curl --netrc-file ~/.config/bitbucket/credentials`. No `bb` CLI is required.
+- The existing token was previously verified for `write:pullrequest:bitbucket`. If access fails, check the HTTP status and required scopes before requesting new credentials. Never print the credentials file or log authorization headers.
+
 ## Refactoring
 - Understand the code's purpose before changing it
 - Preserve existing behavior unless explicitly asked to change it
